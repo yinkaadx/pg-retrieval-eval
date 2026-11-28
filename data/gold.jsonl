@@ -1,0 +1,40 @@
+{"id": "q-001", "question": "What day of the month is salary paid?", "relevant": ["pay-001"]}
+{"id": "q-002", "question": "Christmas is on payday this year, when will I get paid?", "relevant": ["pay-002"]}
+{"id": "q-003", "question": "Where can I download my old payslips?", "relevant": ["pay-003"]}
+{"id": "q-004", "question": "What does the year to date figure on my payslip mean?", "relevant": ["pay-004"]}
+{"id": "q-005", "question": "I switched banks on the 20th, which account will this month's salary go to?", "relevant": ["pay-005"]}
+{"id": "q-006", "question": "My salary did not show up in my account, what should I do?", "relevant": ["pay-006"]}
+{"id": "q-007", "question": "I was paid too much last month, will I have to pay it back?", "relevant": ["pay-007"]}
+{"id": "q-008", "question": "Can I get part of my wages early because my car broke down?", "relevant": ["pay-010", "pay-011"]}
+{"id": "q-009", "question": "Is there an interest free loan for emergencies?", "relevant": ["pay-011"]}
+{"id": "q-010", "question": "Am I paid extra for working on Sunday?", "relevant": ["pay-013", "pay-062"]}
+{"id": "q-011", "question": "I am in band five, do I get paid for extra hours?", "relevant": ["pay-012"]}
+{"id": "q-012", "question": "When does my manager have to approve overtime for it to be paid this month?", "relevant": ["pay-014", "pay-061"]}
+{"id": "q-013", "question": "Do I get more money for working nights?", "relevant": ["pay-016"]}
+{"id": "q-014", "question": "How much do I get for being on call at the weekend?", "relevant": ["pay-017"]}
+{"id": "q-015", "question": "How long do I have to submit a receipt for a business expense?", "relevant": ["pay-018"]}
+{"id": "q-016", "question": "What is the rate per kilometre for driving my own car for work?", "relevant": ["pay-019"]}
+{"id": "q-017", "question": "How much can I spend on dinner when travelling for work?", "relevant": ["pay-020"]}
+{"id": "q-018", "question": "Do I need receipts for meals on a trip abroad?", "relevant": ["pay-021"]}
+{"id": "q-019", "question": "When is the yearly bonus paid?", "relevant": ["pay-022"]}
+{"id": "q-020", "question": "I started in July, will I get a bonus?", "relevant": ["pay-023"]}
+{"id": "q-021", "question": "When do pay rises take effect?", "relevant": ["pay-025"]}
+{"id": "q-022", "question": "My contract arrived late, when will I be paid for the first time?", "relevant": ["pay-027"]}
+{"id": "q-023", "question": "What is included in my last paycheck when I resign?", "relevant": ["pay-028", "pay-032"]}
+{"id": "q-024", "question": "How many days of annual leave do I get?", "relevant": ["pay-030"]}
+{"id": "q-025", "question": "Can I roll unused vacation days over to next year?", "relevant": ["pay-031"]}
+{"id": "q-026", "question": "How long will I get full pay if I am off ill?", "relevant": ["pay-033"]}
+{"id": "q-027", "question": "Do I need a doctor's note for a week off sick?", "relevant": ["pay-034"]}
+{"id": "q-028", "question": "How much maternity pay will I receive?", "relevant": ["pay-035"]}
+{"id": "q-029", "question": "Is time off after my grandmother passed away paid?", "relevant": ["pay-038"]}
+{"id": "q-030", "question": "Will I lose salary if I am called for jury duty?", "relevant": ["pay-039"]}
+{"id": "q-031", "question": "How is my salary worked out if I only work three days a week?", "relevant": ["pay-041"]}
+{"id": "q-032", "question": "How much does the company put into my pension?", "relevant": ["pay-043"]}
+{"id": "q-033", "question": "Can I leave the pension scheme and get my money back?", "relevant": ["pay-044"]}
+{"id": "q-034", "question": "I think I am paying the wrong amount of tax, can payroll fix my tax code?", "relevant": ["pay-047", "pay-048"]}
+{"id": "q-035", "question": "Where do I find my end of year tax summary?", "relevant": ["pay-049"]}
+{"id": "q-036", "question": "Why is money being taken from my pay for a court order?", "relevant": ["pay-051"]}
+{"id": "q-037", "question": "Why does my payslip show a value for my company car?", "relevant": ["pay-054"]}
+{"id": "q-038", "question": "Do I get money towards my internet bill when working from home?", "relevant": ["pay-056"]}
+{"id": "q-039", "question": "I need proof of income for my mortgage application", "relevant": ["pay-059"]}
+{"id": "q-040", "question": "How quickly will payroll answer my question?", "relevant": ["pay-060"]}
