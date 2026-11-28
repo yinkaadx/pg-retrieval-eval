@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pg-retrieval-eval"
+version = "0.1.0"
+description = "Measured retrieval on PostgreSQL: pgvector embeddings versus full text search, with recall@k and MRR."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Yinka Aderibigbe" }]
+requires-python = ">=3.11"
+dependencies = [
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.3",
+    "numpy>=1.26",
+    "sentence-transformers>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pgre = "pg_retrieval_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "db: needs PostgreSQL with pgvector (skipped when the database is not reachable)",
+    "model: needs the local sentence-transformers model (skipped when it cannot load)",
+]

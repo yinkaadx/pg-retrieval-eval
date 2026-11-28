@@ -1,0 +1,21 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg16
+    container_name: pg-retrieval-eval-db
+    environment:
+      POSTGRES_USER: retrieval
+      # Local development default only. Override with POSTGRES_PASSWORD in your shell or .env.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-retrieval}
+      POSTGRES_DB: retrieval
+    ports:
+      - "${PGRE_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retrieval -d retrieval"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
