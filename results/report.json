@@ -1,0 +1,2053 @@
+{
+  "generated_at": "2026-11-28T07:21:11+00:00",
+  "tool_version": "0.1.0",
+  "environment": {
+    "postgres": "16.16 (Debian 16.16-1.pgdg12+1)",
+    "pgvector": "0.8.7",
+    "python": "3.13.18",
+    "embedder": "local:sentence-transformers/all-MiniLM-L6-v2",
+    "dim": 384
+  },
+  "data": {
+    "corpus_documents": 62,
+    "chunks_in_table": 94,
+    "gold_questions": 40,
+    "relevant_labels": 45
+  },
+  "settings": {
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "mrr_cutoff": 10,
+    "hnsw_ef_search": 100
+  },
+  "vector_index_used": true,
+  "vector_query_plan": [
+    "Limit  (cost=101.20..111.90 rows=40 width=56)",
+    "  ->  Index Scan using chunks_embedding_hnsw on chunks  (cost=101.20..144.00 rows=160 width=56)",
+    "        Order By: (embedding <=> '[0.010222733,0.07136502,-0.059696916,0.056642514,-0.064210944,-0.06426101,0.01813406,-0.0655249,-0.011447936,0.03585134,0.0374468,-0.061842695,-0.07690475,-0.022045221,-0.023120278,-0.0005190467,-0.025095062,0.046679977,0.097413205,-0.017177839,-0.050706822,-0.04107832,-0.0058436147,-0.071289405,0.12636559,0.027113568,0.088428296,0.006654347,0.025242781,0.019405428,-0.09390317,0.012546334,0.001745887,0.0015309891,-0.032213323,-0.04058267,0.008592768,-0.055631965,-0.017163692,0.024171285,-0.05512773,-0.016256288,0.04480771,-0.030943317,-0.11370417,0.020355226,0.0886271,0.1484679,-0.06116383,0.10501287,0.07525747,0.009670193,-0.050562724,0.11062958,-0.018554084,0.039485287,-0.025565477,-0.024568686,0.06913684,0.050547875,-0.1154056,0.066660546,-0.10251367,0.07428386,0.058867462,-0.07216421,-0.0061712353,-0.005876034,-0.036652483,-0.069873996,-0.04367756,-0.027704699,0.069394775,-0.029411996,0.046558,0.045083802,0.027284848,0.039044347,0.070679426,0.009325899,-0.030015558,0.0068596452,-0.0051006638,0.029817246,0.091924645,0.015801992,0.009514752,0.1160895,0.082143776,-0.003364718,0.11471733,0.0018256153,-0.045850117,-0.021467179,-0.10987384,-0.0759724,0.02195895,0.05786945,0.0570437,0.03345625,0.04139655,0.033347424,-0.02803494,0.0044946545,0.0122533655,0.010203692,-0.033077765,-0.008181199,-0.05070589,-0.035334215,-0.070602916,0.0169043,0.06233922,-0.038702074,0.012221682,0.02476734,-0.005544582,-0.015306602,0.024882793,-0.0053792875,0.024222484,0.038297445,-0.08127703,-0.020458769,-0.12006043,-0.003939057,0.0076478007,-5.082937e-33,-0.002631004,-0.0037414848,0.062977165,-0.031437658,0.10278802,-0.048622254,0.07875975,0.041002236,0.07944619,-0.013804758,-0.035242297,-0.090037085,0.0077726934,-0.07240415,-0.017925799,0.006434029,0.018361032,0.03267093,0.0035203563,0.11188404,0.034547172,-0.03066228,0.016428778,0.0020376025,0.016136821,0.057781175,-0.005571553,-0.003598594,0.05649532,0.029735208,0.05707994,0.02698201,0.05868831,-0.022798635,0.0054691136,-0.014655262,0.0043458636,-0.047392704,0.0072413553,-0.0054776906,0.038426153,-0.061141606,0.010923169,-0.060669657,0.0088034365,0.08067926,0.0790418,-0.014571627,0.06270332,-0.016237883,-0.039448448,-0.044687863,-0.013286783,-0.08433608,0.018948516,0.088454165,0.023467887,-0.033104483,-0.008600264,-0.02993735,-0.038276535,0.0117243165,0.036619913,0.0061096535,-0.1181185,0.021969574,-0.008937228,0.054737683,-0.0060732802,0.04184667,-0.008072463,0.07778934,0.056210708,-0.005289854,-0.0577245,0.054088775,0.080744825,-0.06808251,-0.017110365,0.116161264,0.0033943597,0.112302944,0.08776401,-0.019327724,0.07592897,0.032400005,-0.0047420003,0.08487949,0.08206814,-0.031776167,-0.054238725,-0.09545602,-0.014825793,0.0212269,0.048062094,2.8478523e-33,0.010447463,0.022622924,-0.06519693,0.099211365,-0.027886637,-0.03781588,0.010096268,0.09553276,0.054222573,0.12278541,-0.036438715,0.086560495,-0.06475911,0.006948071,0.053835753,-0.0444079,-0.007812809,-0.06643732,-0.044396386,0.052543283,-0.0465016,0.002377445,-0.022306444,0.01622791,0.062550195,0.027652916,0.01368279,-0.024702517,-0.057668407,0.05133918,-0.03915019,-0.040765107,-0.08429338,-0.07626718,0.023876732,0.023589691,-0.018334687,-0.0077919695,0.05616385,0.063818194,0.04994498,-0.08706432,0.0056675733,0.056311373,0.014907423,-0.06580128,0.025307069,0.015139011,0.02634524,-0.06905841,-0.023064272,-0.055578448,-0.014995348,0.01964512,0.00875274,-0.026838113,-0.015264259,-0.010658315,-0.021787466,-0.009260893,0.014608521,-0.036896247,0.004236014,-0.0056378916,-0.067239664,-0.032257807,0.027815832,-0.0024919994,0.061414402,0.0066754133,0.030061698,0.014453561,-0.013268713,-0.026117668,-0.09666849,0.04863787,0.03252286,0.0031574836,-0.026274616,0.062320355,-0.08982548,-0.026289027,-0.039502304,0.088421516,-0.0720652,-0.057628676,-0.029913118,0.019602349,-0.020435832,-0.04941627,-0.022655766,-0.02166708,-0.06820397,0.018984864,-0.011701873,-1.5731496e-08,0.027103495,-0.040457755,-0.021268835,-0.056859598,0.03549387,-0.13836193,0.034453988,-0.06796981,-0.007276138,0.025889888,0.06827898,-0.0874234,-0.019349186,-0.0137861585,-0.00426979,0.06810597,-0.054328367,-0.0056100506,-0.07226639,-0.10934272,0.011673513,0.015985891,0.012390813,0.02509648,0.007073367,-0.03460017,-0.06143715,0.140035,-0.020390952,0.04212455,-0.03370922,0.01836616,-0.056784812,-0.11018852,0.011851186,0.013515304,0.027487896,-0.034680437,-0.017567769,-0.026434239,0.061524875,0.011525854,0.00689385,0.015608443,-0.02817462,0.018480454,-0.06526554,0.016172847,-0.038764898,-0.07529864,-0.027442992,0.063220814,0.026366109,-0.016649801,-0.013429477,-0.031660497,0.021166539,-0.07363842,-0.063684344,0.001866001,-0.030300055,-0.05500879,0.012811131,-0.036471646]'::vector)"
+  ],
+  "methods": {
+    "pgvector_hnsw_cosine": {
+      "metrics": {
+        "recall@1": 0.7375,
+        "hit@1": 0.775,
+        "recall@3": 0.925,
+        "hit@3": 0.975,
+        "recall@5": 0.9625,
+        "hit@5": 1.0,
+        "recall@10": 1.0,
+        "hit@10": 1.0,
+        "mrr@10": 0.8717,
+        "median_latency_ms": 9.75
+      },
+      "per_question": [
+        {
+          "id": "q-001",
+          "question": "What day of the month is salary paid?",
+          "relevant": [
+            "pay-001"
+          ],
+          "retrieved": [
+            "pay-002",
+            "pay-001",
+            "pay-027",
+            "pay-041",
+            "pay-062",
+            "pay-061",
+            "pay-030",
+            "pay-032",
+            "pay-025",
+            "pay-026"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-002",
+          "question": "Christmas is on payday this year, when will I get paid?",
+          "relevant": [
+            "pay-002"
+          ],
+          "retrieved": [
+            "pay-002",
+            "pay-062",
+            "pay-027",
+            "pay-001",
+            "pay-030",
+            "pay-060",
+            "pay-032",
+            "pay-026",
+            "pay-025",
+            "pay-061"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-003",
+          "question": "Where can I download my old payslips?",
+          "relevant": [
+            "pay-003"
+          ],
+          "retrieved": [
+            "pay-003",
+            "pay-004",
+            "pay-058",
+            "pay-029",
+            "pay-006",
+            "pay-060",
+            "pay-053",
+            "pay-054",
+            "pay-007",
+            "pay-016"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-004",
+          "question": "What does the year to date figure on my payslip mean?",
+          "relevant": [
+            "pay-004"
+          ],
+          "retrieved": [
+            "pay-004",
+            "pay-003",
+            "pay-061",
+            "pay-002",
+            "pay-049",
+            "pay-001",
+            "pay-008",
+            "pay-025",
+            "pay-026",
+            "pay-027"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-005",
+          "question": "I switched banks on the 20th, which account will this month's salary go to?",
+          "relevant": [
+            "pay-005"
+          ],
+          "retrieved": [
+            "pay-005",
+            "pay-001",
+            "pay-028",
+            "pay-027",
+            "pay-026",
+            "pay-004",
+            "pay-010",
+            "pay-006",
+            "pay-061",
+            "pay-032"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-006",
+          "question": "My salary did not show up in my account, what should I do?",
+          "relevant": [
+            "pay-006"
+          ],
+          "retrieved": [
+            "pay-006",
+            "pay-058",
+            "pay-008",
+            "pay-005",
+            "pay-060",
+            "pay-047",
+            "pay-059",
+            "pay-004",
+            "pay-010",
+            "pay-026"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-007",
+          "question": "I was paid too much last month, will I have to pay it back?",
+          "relevant": [
+            "pay-007"
+          ],
+          "retrieved": [
+            "pay-008",
+            "pay-007",
+            "pay-058",
+            "pay-006",
+            "pay-051",
+            "pay-029",
+            "pay-026",
+            "pay-050",
+            "pay-005",
+            "pay-028"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-008",
+          "question": "Can I get part of my wages early because my car broke down?",
+          "relevant": [
+            "pay-010",
+            "pay-011"
+          ],
+          "retrieved": [
+            "pay-008",
+            "pay-007",
+            "pay-010",
+            "pay-027",
+            "pay-023",
+            "pay-011",
+            "pay-041",
+            "pay-061",
+            "pay-033",
+            "pay-039"
+          ],
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "q-009",
+          "question": "Is there an interest free loan for emergencies?",
+          "relevant": [
+            "pay-011"
+          ],
+          "retrieved": [
+            "pay-011",
+            "pay-010",
+            "pay-044",
+            "pay-048",
+            "pay-001",
+            "pay-019",
+            "pay-034",
+            "pay-046",
+            "pay-017",
+            "pay-008"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-010",
+          "question": "Am I paid extra for working on Sunday?",
+          "relevant": [
+            "pay-013",
+            "pay-062"
+          ],
+          "retrieved": [
+            "pay-002",
+            "pay-062",
+            "pay-030",
+            "pay-032",
+            "pay-013",
+            "pay-017",
+            "pay-016",
+            "pay-056",
+            "pay-040",
+            "pay-006"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-011",
+          "question": "I am in band five, do I get paid for extra hours?",
+          "relevant": [
+            "pay-012"
+          ],
+          "retrieved": [
+            "pay-012",
+            "pay-016",
+            "pay-013",
+            "pay-023",
+            "pay-062",
+            "pay-041",
+            "pay-030",
+            "pay-055",
+            "pay-060",
+            "pay-017"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-012",
+          "question": "When does my manager have to approve overtime for it to be paid this month?",
+          "relevant": [
+            "pay-014",
+            "pay-061"
+          ],
+          "retrieved": [
+            "pay-014",
+            "pay-012",
+            "pay-013",
+            "pay-017",
+            "pay-015",
+            "pay-061",
+            "pay-001",
+            "pay-002",
+            "pay-062",
+            "pay-046"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-013",
+          "question": "Do I get more money for working nights?",
+          "relevant": [
+            "pay-016"
+          ],
+          "retrieved": [
+            "pay-016",
+            "pay-040",
+            "pay-010",
+            "pay-062",
+            "pay-017",
+            "pay-013",
+            "pay-032",
+            "pay-030",
+            "pay-056",
+            "pay-001"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-014",
+          "question": "How much do I get for being on call at the weekend?",
+          "relevant": [
+            "pay-017"
+          ],
+          "retrieved": [
+            "pay-017",
+            "pay-013",
+            "pay-016",
+            "pay-039",
+            "pay-020",
+            "pay-002",
+            "pay-057",
+            "pay-062",
+            "pay-056",
+            "pay-041"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-015",
+          "question": "How long do I have to submit a receipt for a business expense?",
+          "relevant": [
+            "pay-018"
+          ],
+          "retrieved": [
+            "pay-018",
+            "pay-049",
+            "pay-059",
+            "pay-008",
+            "pay-057",
+            "pay-020",
+            "pay-051",
+            "pay-031",
+            "pay-015",
+            "pay-019"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-016",
+          "question": "What is the rate per kilometre for driving my own car for work?",
+          "relevant": [
+            "pay-019"
+          ],
+          "retrieved": [
+            "pay-019",
+            "pay-046",
+            "pay-021",
+            "pay-056",
+            "pay-057",
+            "pay-016",
+            "pay-041",
+            "pay-043",
+            "pay-020",
+            "pay-013"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-017",
+          "question": "How much can I spend on dinner when travelling for work?",
+          "relevant": [
+            "pay-020"
+          ],
+          "retrieved": [
+            "pay-020",
+            "pay-021",
+            "pay-062",
+            "pay-016",
+            "pay-041",
+            "pay-056",
+            "pay-017",
+            "pay-040",
+            "pay-057",
+            "pay-032"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-018",
+          "question": "Do I need receipts for meals on a trip abroad?",
+          "relevant": [
+            "pay-021"
+          ],
+          "retrieved": [
+            "pay-020",
+            "pay-021",
+            "pay-019",
+            "pay-028",
+            "pay-032",
+            "pay-051",
+            "pay-018",
+            "pay-057",
+            "pay-054",
+            "pay-004"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-019",
+          "question": "When is the yearly bonus paid?",
+          "relevant": [
+            "pay-022"
+          ],
+          "retrieved": [
+            "pay-022",
+            "pay-023",
+            "pay-025",
+            "pay-026",
+            "pay-002",
+            "pay-027",
+            "pay-008",
+            "pay-030",
+            "pay-001",
+            "pay-033"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-020",
+          "question": "I started in July, will I get a bonus?",
+          "relevant": [
+            "pay-023"
+          ],
+          "retrieved": [
+            "pay-023",
+            "pay-022",
+            "pay-027",
+            "pay-026",
+            "pay-046",
+            "pay-025",
+            "pay-033",
+            "pay-032",
+            "pay-035",
+            "pay-030"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-021",
+          "question": "When do pay rises take effect?",
+          "relevant": [
+            "pay-025"
+          ],
+          "retrieved": [
+            "pay-026",
+            "pay-025",
+            "pay-002",
+            "pay-027",
+            "pay-008",
+            "pay-001",
+            "pay-060",
+            "pay-061",
+            "pay-033",
+            "pay-010"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-022",
+          "question": "My contract arrived late, when will I be paid for the first time?",
+          "relevant": [
+            "pay-027"
+          ],
+          "retrieved": [
+            "pay-027",
+            "pay-008",
+            "pay-060",
+            "pay-026",
+            "pay-006",
+            "pay-059",
+            "pay-001",
+            "pay-007",
+            "pay-002",
+            "pay-015"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-023",
+          "question": "What is included in my last paycheck when I resign?",
+          "relevant": [
+            "pay-028",
+            "pay-032"
+          ],
+          "retrieved": [
+            "pay-028",
+            "pay-004",
+            "pay-058",
+            "pay-040",
+            "pay-029",
+            "pay-032",
+            "pay-061",
+            "pay-048",
+            "pay-051",
+            "pay-049"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-024",
+          "question": "How many days of annual leave do I get?",
+          "relevant": [
+            "pay-030"
+          ],
+          "retrieved": [
+            "pay-032",
+            "pay-030",
+            "pay-046",
+            "pay-031",
+            "pay-040",
+            "pay-034",
+            "pay-033",
+            "pay-049",
+            "pay-062",
+            "pay-023"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-025",
+          "question": "Can I roll unused vacation days over to next year?",
+          "relevant": [
+            "pay-031"
+          ],
+          "retrieved": [
+            "pay-031",
+            "pay-032",
+            "pay-046",
+            "pay-030",
+            "pay-062",
+            "pay-002",
+            "pay-044",
+            "pay-061",
+            "pay-040",
+            "pay-049"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-026",
+          "question": "How long will I get full pay if I am off ill?",
+          "relevant": [
+            "pay-033"
+          ],
+          "retrieved": [
+            "pay-033",
+            "pay-034",
+            "pay-008",
+            "pay-027",
+            "pay-062",
+            "pay-040",
+            "pay-011",
+            "pay-038",
+            "pay-023",
+            "pay-060"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-027",
+          "question": "Do I need a doctor's note for a week off sick?",
+          "relevant": [
+            "pay-034"
+          ],
+          "retrieved": [
+            "pay-034",
+            "pay-033",
+            "pay-032",
+            "pay-002",
+            "pay-006",
+            "pay-029",
+            "pay-048",
+            "pay-060",
+            "pay-017",
+            "pay-040"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-028",
+          "question": "How much maternity pay will I receive?",
+          "relevant": [
+            "pay-035"
+          ],
+          "retrieved": [
+            "pay-035",
+            "pay-037",
+            "pay-036",
+            "pay-033",
+            "pay-041",
+            "pay-028",
+            "pay-038",
+            "pay-027",
+            "pay-056",
+            "pay-017"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-029",
+          "question": "Is time off after my grandmother passed away paid?",
+          "relevant": [
+            "pay-038"
+          ],
+          "retrieved": [
+            "pay-038",
+            "pay-017",
+            "pay-035",
+            "pay-037",
+            "pay-028",
+            "pay-032",
+            "pay-029",
+            "pay-061",
+            "pay-058",
+            "pay-040"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-030",
+          "question": "Will I lose salary if I am called for jury duty?",
+          "relevant": [
+            "pay-039"
+          ],
+          "retrieved": [
+            "pay-039",
+            "pay-051",
+            "pay-040",
+            "pay-058",
+            "pay-017",
+            "pay-028",
+            "pay-008",
+            "pay-041",
+            "pay-010",
+            "pay-048"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-031",
+          "question": "How is my salary worked out if I only work three days a week?",
+          "relevant": [
+            "pay-041"
+          ],
+          "retrieved": [
+            "pay-013",
+            "pay-062",
+            "pay-041",
+            "pay-002",
+            "pay-040",
+            "pay-033",
+            "pay-016",
+            "pay-001",
+            "pay-032",
+            "pay-008"
+          ],
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "q-032",
+          "question": "How much does the company put into my pension?",
+          "relevant": [
+            "pay-043"
+          ],
+          "retrieved": [
+            "pay-043",
+            "pay-045",
+            "pay-044",
+            "pay-033",
+            "pay-021",
+            "pay-017",
+            "pay-008",
+            "pay-022",
+            "pay-007",
+            "pay-023"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-033",
+          "question": "Can I leave the pension scheme and get my money back?",
+          "relevant": [
+            "pay-044"
+          ],
+          "retrieved": [
+            "pay-044",
+            "pay-043",
+            "pay-045",
+            "pay-058",
+            "pay-048",
+            "pay-011",
+            "pay-005",
+            "pay-046",
+            "pay-010",
+            "pay-032"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-034",
+          "question": "I think I am paying the wrong amount of tax, can payroll fix my tax code?",
+          "relevant": [
+            "pay-047",
+            "pay-048"
+          ],
+          "retrieved": [
+            "pay-047",
+            "pay-051",
+            "pay-048",
+            "pay-050",
+            "pay-049",
+            "pay-007",
+            "pay-053",
+            "pay-008",
+            "pay-005",
+            "pay-061"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-035",
+          "question": "Where do I find my end of year tax summary?",
+          "relevant": [
+            "pay-049"
+          ],
+          "retrieved": [
+            "pay-049",
+            "pay-028",
+            "pay-004",
+            "pay-061",
+            "pay-048",
+            "pay-022",
+            "pay-054",
+            "pay-046",
+            "pay-003",
+            "pay-047"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-036",
+          "question": "Why is money being taken from my pay for a court order?",
+          "relevant": [
+            "pay-051"
+          ],
+          "retrieved": [
+            "pay-051",
+            "pay-008",
+            "pay-039",
+            "pay-007",
+            "pay-029",
+            "pay-058",
+            "pay-006",
+            "pay-033",
+            "pay-027",
+            "pay-005"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-037",
+          "question": "Why does my payslip show a value for my company car?",
+          "relevant": [
+            "pay-054"
+          ],
+          "retrieved": [
+            "pay-003",
+            "pay-004",
+            "pay-008",
+            "pay-058",
+            "pay-054",
+            "pay-016",
+            "pay-047",
+            "pay-019",
+            "pay-051",
+            "pay-006"
+          ],
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "q-038",
+          "question": "Do I get money towards my internet bill when working from home?",
+          "relevant": [
+            "pay-056"
+          ],
+          "retrieved": [
+            "pay-056",
+            "pay-057",
+            "pay-019",
+            "pay-053",
+            "pay-001",
+            "pay-010",
+            "pay-017",
+            "pay-003",
+            "pay-028",
+            "pay-002"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-039",
+          "question": "I need proof of income for my mortgage application",
+          "relevant": [
+            "pay-059"
+          ],
+          "retrieved": [
+            "pay-059",
+            "pay-011",
+            "pay-004",
+            "pay-049",
+            "pay-028",
+            "pay-019",
+            "pay-058",
+            "pay-048",
+            "pay-047",
+            "pay-010"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-040",
+          "question": "How quickly will payroll answer my question?",
+          "relevant": [
+            "pay-060"
+          ],
+          "retrieved": [
+            "pay-060",
+            "pay-059",
+            "pay-027",
+            "pay-008",
+            "pay-007",
+            "pay-049",
+            "pay-025",
+            "pay-047",
+            "pay-061",
+            "pay-001"
+          ],
+          "first_relevant_rank": 1
+        }
+      ]
+    },
+    "fts_or_ts_rank_cd": {
+      "metrics": {
+        "recall@1": 0.4625,
+        "hit@1": 0.5,
+        "recall@3": 0.7875,
+        "hit@3": 0.825,
+        "recall@5": 0.85,
+        "hit@5": 0.875,
+        "recall@10": 0.875,
+        "hit@10": 0.9,
+        "mrr@10": 0.6737,
+        "median_latency_ms": 0.67
+      },
+      "per_question": [
+        {
+          "id": "q-001",
+          "question": "What day of the month is salary paid?",
+          "relevant": [
+            "pay-001"
+          ],
+          "retrieved": [
+            "pay-014",
+            "pay-001",
+            "pay-027",
+            "pay-059",
+            "pay-013",
+            "pay-024",
+            "pay-045",
+            "pay-002",
+            "pay-005",
+            "pay-008"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-002",
+          "question": "Christmas is on payday this year, when will I get paid?",
+          "relevant": [
+            "pay-002"
+          ],
+          "retrieved": [
+            "pay-023",
+            "pay-002",
+            "pay-013",
+            "pay-022",
+            "pay-030",
+            "pay-035",
+            "pay-049",
+            "pay-003",
+            "pay-004",
+            "pay-008"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-003",
+          "question": "Where can I download my old payslips?",
+          "relevant": [
+            "pay-003"
+          ],
+          "retrieved": [
+            "pay-003",
+            "pay-004",
+            "pay-005",
+            "pay-006",
+            "pay-008",
+            "pay-014",
+            "pay-016",
+            "pay-024",
+            "pay-028",
+            "pay-047"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-004",
+          "question": "What does the year to date figure on my payslip mean?",
+          "relevant": [
+            "pay-004"
+          ],
+          "retrieved": [
+            "pay-003",
+            "pay-004",
+            "pay-023",
+            "pay-022",
+            "pay-049",
+            "pay-061",
+            "pay-025",
+            "pay-026",
+            "pay-028",
+            "pay-030"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-005",
+          "question": "I switched banks on the 20th, which account will this month's salary go to?",
+          "relevant": [
+            "pay-005"
+          ],
+          "retrieved": [
+            "pay-005",
+            "pay-001",
+            "pay-059",
+            "pay-014",
+            "pay-045",
+            "pay-027",
+            "pay-004",
+            "pay-006",
+            "pay-024",
+            "pay-026"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-006",
+          "question": "My salary did not show up in my account, what should I do?",
+          "relevant": [
+            "pay-006"
+          ],
+          "retrieved": [
+            "pay-045",
+            "pay-059",
+            "pay-001",
+            "pay-004",
+            "pay-005",
+            "pay-006",
+            "pay-010",
+            "pay-013",
+            "pay-022",
+            "pay-041"
+          ],
+          "first_relevant_rank": 6
+        },
+        {
+          "id": "q-007",
+          "question": "I was paid too much last month, will I have to pay it back?",
+          "relevant": [
+            "pay-007"
+          ],
+          "retrieved": [
+            "pay-001",
+            "pay-005",
+            "pay-061",
+            "pay-014",
+            "pay-027",
+            "pay-033",
+            "pay-035",
+            "pay-037",
+            "pay-026",
+            "pay-029"
+          ],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-008",
+          "question": "Can I get part of my wages early because my car broke down?",
+          "relevant": [
+            "pay-010",
+            "pay-011"
+          ],
+          "retrieved": [
+            "pay-023",
+            "pay-041",
+            "pay-045",
+            "pay-010",
+            "pay-019",
+            "pay-030",
+            "pay-054"
+          ],
+          "first_relevant_rank": 4
+        },
+        {
+          "id": "q-009",
+          "question": "Is there an interest free loan for emergencies?",
+          "relevant": [
+            "pay-011"
+          ],
+          "retrieved": [
+            "pay-011",
+            "pay-050",
+            "pay-048",
+            "pay-004",
+            "pay-010",
+            "pay-018",
+            "pay-028"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-010",
+          "question": "Am I paid extra for working on Sunday?",
+          "relevant": [
+            "pay-013",
+            "pay-062"
+          ],
+          "retrieved": [
+            "pay-012",
+            "pay-013",
+            "pay-056",
+            "pay-062",
+            "pay-002",
+            "pay-008",
+            "pay-014",
+            "pay-015",
+            "pay-017",
+            "pay-041"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-011",
+          "question": "I am in band five, do I get paid for extra hours?",
+          "relevant": [
+            "pay-012"
+          ],
+          "retrieved": [
+            "pay-012",
+            "pay-013",
+            "pay-015",
+            "pay-008",
+            "pay-041",
+            "pay-042",
+            "pay-016",
+            "pay-020",
+            "pay-038",
+            "pay-014"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-012",
+          "question": "When does my manager have to approve overtime for it to be paid this month?",
+          "relevant": [
+            "pay-014",
+            "pay-061"
+          ],
+          "retrieved": [
+            "pay-014",
+            "pay-012",
+            "pay-013",
+            "pay-061",
+            "pay-015",
+            "pay-017",
+            "pay-018",
+            "pay-027",
+            "pay-005",
+            "pay-008"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-013",
+          "question": "Do I get more money for working nights?",
+          "relevant": [
+            "pay-016"
+          ],
+          "retrieved": [
+            "pay-056",
+            "pay-016",
+            "pay-062",
+            "pay-001",
+            "pay-002",
+            "pay-012",
+            "pay-017",
+            "pay-028",
+            "pay-034",
+            "pay-042"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-014",
+          "question": "How much do I get for being on call at the weekend?",
+          "relevant": [
+            "pay-017"
+          ],
+          "retrieved": [
+            "pay-017",
+            "pay-002",
+            "pay-034",
+            "pay-039"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-015",
+          "question": "How long do I have to submit a receipt for a business expense?",
+          "relevant": [
+            "pay-018"
+          ],
+          "retrieved": [
+            "pay-018",
+            "pay-020",
+            "pay-019",
+            "pay-014",
+            "pay-015",
+            "pay-021",
+            "pay-025",
+            "pay-040",
+            "pay-057",
+            "pay-058"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-016",
+          "question": "What is the rate per kilometre for driving my own car for work?",
+          "relevant": [
+            "pay-019"
+          ],
+          "retrieved": [
+            "pay-019",
+            "pay-013",
+            "pay-056",
+            "pay-062",
+            "pay-001",
+            "pay-002",
+            "pay-012",
+            "pay-016",
+            "pay-017",
+            "pay-028"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-017",
+          "question": "How much can I spend on dinner when travelling for work?",
+          "relevant": [
+            "pay-020"
+          ],
+          "retrieved": [
+            "pay-056",
+            "pay-020",
+            "pay-062",
+            "pay-001",
+            "pay-002",
+            "pay-012",
+            "pay-019",
+            "pay-021",
+            "pay-028",
+            "pay-034"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-018",
+          "question": "Do I need receipts for meals on a trip abroad?",
+          "relevant": [
+            "pay-021"
+          ],
+          "retrieved": [
+            "pay-020",
+            "pay-021",
+            "pay-010",
+            "pay-016",
+            "pay-018",
+            "pay-037",
+            "pay-049",
+            "pay-057"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-019",
+          "question": "When is the yearly bonus paid?",
+          "relevant": [
+            "pay-022"
+          ],
+          "retrieved": [
+            "pay-022",
+            "pay-023",
+            "pay-004",
+            "pay-013",
+            "pay-030",
+            "pay-035",
+            "pay-049",
+            "pay-008",
+            "pay-012",
+            "pay-014"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-020",
+          "question": "I started in July, will I get a bonus?",
+          "relevant": [
+            "pay-023"
+          ],
+          "retrieved": [
+            "pay-022",
+            "pay-023",
+            "pay-004",
+            "pay-057",
+            "pay-019",
+            "pay-026",
+            "pay-033",
+            "pay-034",
+            "pay-035",
+            "pay-048"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-021",
+          "question": "When do pay rises take effect?",
+          "relevant": [
+            "pay-025"
+          ],
+          "retrieved": [
+            "pay-037",
+            "pay-033",
+            "pay-035",
+            "pay-001",
+            "pay-025",
+            "pay-026",
+            "pay-029",
+            "pay-045",
+            "pay-060",
+            "pay-005"
+          ],
+          "first_relevant_rank": 5
+        },
+        {
+          "id": "q-022",
+          "question": "My contract arrived late, when will I be paid for the first time?",
+          "relevant": [
+            "pay-027"
+          ],
+          "retrieved": [
+            "pay-041",
+            "pay-013",
+            "pay-027",
+            "pay-012",
+            "pay-030",
+            "pay-014",
+            "pay-015",
+            "pay-017",
+            "pay-042",
+            "pay-006"
+          ],
+          "first_relevant_rank": 3
+        },
+        {
+          "id": "q-023",
+          "question": "What is included in my last paycheck when I resign?",
+          "relevant": [
+            "pay-028",
+            "pay-032"
+          ],
+          "retrieved": [
+            "pay-028",
+            "pay-059",
+            "pay-061",
+            "pay-001",
+            "pay-002",
+            "pay-003",
+            "pay-008",
+            "pay-026",
+            "pay-030",
+            "pay-038"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-024",
+          "question": "How many days of annual leave do I get?",
+          "relevant": [
+            "pay-030"
+          ],
+          "retrieved": [
+            "pay-040",
+            "pay-038",
+            "pay-023",
+            "pay-028",
+            "pay-031",
+            "pay-032",
+            "pay-034",
+            "pay-036",
+            "pay-001",
+            "pay-002"
+          ],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-025",
+          "question": "Can I roll unused vacation days over to next year?",
+          "relevant": [
+            "pay-031"
+          ],
+          "retrieved": [
+            "pay-031",
+            "pay-023",
+            "pay-030",
+            "pay-034",
+            "pay-035",
+            "pay-049",
+            "pay-001",
+            "pay-002",
+            "pay-003",
+            "pay-004"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-026",
+          "question": "How long will I get full pay if I am off ill?",
+          "relevant": [
+            "pay-033"
+          ],
+          "retrieved": [
+            "pay-037",
+            "pay-033",
+            "pay-035",
+            "pay-029",
+            "pay-041",
+            "pay-001",
+            "pay-005",
+            "pay-006",
+            "pay-032",
+            "pay-036"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-027",
+          "question": "Do I need a doctor's note for a week off sick?",
+          "relevant": [
+            "pay-034"
+          ],
+          "retrieved": [
+            "pay-033",
+            "pay-034",
+            "pay-036",
+            "pay-037",
+            "pay-021",
+            "pay-035",
+            "pay-010",
+            "pay-012",
+            "pay-013",
+            "pay-015"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-028",
+          "question": "How much maternity pay will I receive?",
+          "relevant": [
+            "pay-035"
+          ],
+          "retrieved": [
+            "pay-035",
+            "pay-037",
+            "pay-029",
+            "pay-033",
+            "pay-051",
+            "pay-001",
+            "pay-005",
+            "pay-006",
+            "pay-030",
+            "pay-032"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-029",
+          "question": "Is time off after my grandmother passed away paid?",
+          "relevant": [
+            "pay-038"
+          ],
+          "retrieved": [
+            "pay-041",
+            "pay-013",
+            "pay-012",
+            "pay-014",
+            "pay-017",
+            "pay-030",
+            "pay-008",
+            "pay-015",
+            "pay-023",
+            "pay-024"
+          ],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-030",
+          "question": "Will I lose salary if I am called for jury duty?",
+          "relevant": [
+            "pay-039"
+          ],
+          "retrieved": [
+            "pay-017",
+            "pay-039",
+            "pay-045",
+            "pay-059",
+            "pay-010",
+            "pay-013",
+            "pay-022",
+            "pay-041",
+            "pay-001",
+            "pay-004"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-031",
+          "question": "How is my salary worked out if I only work three days a week?",
+          "relevant": [
+            "pay-041"
+          ],
+          "retrieved": [
+            "pay-059",
+            "pay-056",
+            "pay-001",
+            "pay-012",
+            "pay-034",
+            "pay-045",
+            "pay-060",
+            "pay-062",
+            "pay-002",
+            "pay-013"
+          ],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-032",
+          "question": "How much does the company put into my pension?",
+          "relevant": [
+            "pay-043"
+          ],
+          "retrieved": [
+            "pay-043",
+            "pay-045",
+            "pay-033",
+            "pay-044",
+            "pay-004",
+            "pay-022",
+            "pay-029",
+            "pay-039",
+            "pay-040",
+            "pay-050"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-033",
+          "question": "Can I leave the pension scheme and get my money back?",
+          "relevant": [
+            "pay-044"
+          ],
+          "retrieved": [
+            "pay-044",
+            "pay-040",
+            "pay-023",
+            "pay-028",
+            "pay-043",
+            "pay-032",
+            "pay-036",
+            "pay-038",
+            "pay-045",
+            "pay-011"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-034",
+          "question": "I think I am paying the wrong amount of tax, can payroll fix my tax code?",
+          "relevant": [
+            "pay-047",
+            "pay-048"
+          ],
+          "retrieved": [
+            "pay-047",
+            "pay-048",
+            "pay-049",
+            "pay-037",
+            "pay-052",
+            "pay-006",
+            "pay-009",
+            "pay-033",
+            "pay-035",
+            "pay-045"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-035",
+          "question": "Where do I find my end of year tax summary?",
+          "relevant": [
+            "pay-049"
+          ],
+          "retrieved": [
+            "pay-049",
+            "pay-022",
+            "pay-047",
+            "pay-048",
+            "pay-004",
+            "pay-054",
+            "pay-023",
+            "pay-019",
+            "pay-025",
+            "pay-030"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-036",
+          "question": "Why is money being taken from my pay for a court order?",
+          "relevant": [
+            "pay-051"
+          ],
+          "retrieved": [
+            "pay-051",
+            "pay-037",
+            "pay-032",
+            "pay-033",
+            "pay-035",
+            "pay-058",
+            "pay-028",
+            "pay-029",
+            "pay-039",
+            "pay-001"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-037",
+          "question": "Why does my payslip show a value for my company car?",
+          "relevant": [
+            "pay-054"
+          ],
+          "retrieved": [
+            "pay-003",
+            "pay-054",
+            "pay-004",
+            "pay-033",
+            "pay-043",
+            "pay-050",
+            "pay-001",
+            "pay-006",
+            "pay-008",
+            "pay-016"
+          ],
+          "first_relevant_rank": 2
+        },
+        {
+          "id": "q-038",
+          "question": "Do I get money towards my internet bill when working from home?",
+          "relevant": [
+            "pay-056"
+          ],
+          "retrieved": [
+            "pay-056",
+            "pay-057",
+            "pay-062",
+            "pay-001",
+            "pay-002",
+            "pay-012",
+            "pay-028",
+            "pay-034",
+            "pay-042",
+            "pay-046"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-039",
+          "question": "I need proof of income for my mortgage application",
+          "relevant": [
+            "pay-059"
+          ],
+          "retrieved": [
+            "pay-059",
+            "pay-004",
+            "pay-010",
+            "pay-016",
+            "pay-021",
+            "pay-037",
+            "pay-045",
+            "pay-046",
+            "pay-049"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-040",
+          "question": "How quickly will payroll answer my question?",
+          "relevant": [
+            "pay-060"
+          ],
+          "retrieved": [
+            "pay-060",
+            "pay-053",
+            "pay-006",
+            "pay-009",
+            "pay-047",
+            "pay-050",
+            "pay-052",
+            "pay-058",
+            "pay-061",
+            "pay-002"
+          ],
+          "first_relevant_rank": 1
+        }
+      ]
+    },
+    "fts_and_websearch": {
+      "metrics": {
+        "recall@1": 0.0625,
+        "hit@1": 0.075,
+        "recall@3": 0.0625,
+        "hit@3": 0.075,
+        "recall@5": 0.0625,
+        "hit@5": 0.075,
+        "recall@10": 0.0625,
+        "hit@10": 0.075,
+        "mrr@10": 0.075,
+        "median_latency_ms": 0.24
+      },
+      "per_question": [
+        {
+          "id": "q-001",
+          "question": "What day of the month is salary paid?",
+          "relevant": [
+            "pay-001"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-002",
+          "question": "Christmas is on payday this year, when will I get paid?",
+          "relevant": [
+            "pay-002"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-003",
+          "question": "Where can I download my old payslips?",
+          "relevant": [
+            "pay-003"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-004",
+          "question": "What does the year to date figure on my payslip mean?",
+          "relevant": [
+            "pay-004"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-005",
+          "question": "I switched banks on the 20th, which account will this month's salary go to?",
+          "relevant": [
+            "pay-005"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-006",
+          "question": "My salary did not show up in my account, what should I do?",
+          "relevant": [
+            "pay-006"
+          ],
+          "retrieved": [
+            "pay-001",
+            "pay-004"
+          ],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-007",
+          "question": "I was paid too much last month, will I have to pay it back?",
+          "relevant": [
+            "pay-007"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-008",
+          "question": "Can I get part of my wages early because my car broke down?",
+          "relevant": [
+            "pay-010",
+            "pay-011"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-009",
+          "question": "Is there an interest free loan for emergencies?",
+          "relevant": [
+            "pay-011"
+          ],
+          "retrieved": [
+            "pay-011"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-010",
+          "question": "Am I paid extra for working on Sunday?",
+          "relevant": [
+            "pay-013",
+            "pay-062"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-011",
+          "question": "I am in band five, do I get paid for extra hours?",
+          "relevant": [
+            "pay-012"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-012",
+          "question": "When does my manager have to approve overtime for it to be paid this month?",
+          "relevant": [
+            "pay-014",
+            "pay-061"
+          ],
+          "retrieved": [
+            "pay-014"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-013",
+          "question": "Do I get more money for working nights?",
+          "relevant": [
+            "pay-016"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-014",
+          "question": "How much do I get for being on call at the weekend?",
+          "relevant": [
+            "pay-017"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-015",
+          "question": "How long do I have to submit a receipt for a business expense?",
+          "relevant": [
+            "pay-018"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-016",
+          "question": "What is the rate per kilometre for driving my own car for work?",
+          "relevant": [
+            "pay-019"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-017",
+          "question": "How much can I spend on dinner when travelling for work?",
+          "relevant": [
+            "pay-020"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-018",
+          "question": "Do I need receipts for meals on a trip abroad?",
+          "relevant": [
+            "pay-021"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-019",
+          "question": "When is the yearly bonus paid?",
+          "relevant": [
+            "pay-022"
+          ],
+          "retrieved": [
+            "pay-022",
+            "pay-023"
+          ],
+          "first_relevant_rank": 1
+        },
+        {
+          "id": "q-020",
+          "question": "I started in July, will I get a bonus?",
+          "relevant": [
+            "pay-023"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-021",
+          "question": "When do pay rises take effect?",
+          "relevant": [
+            "pay-025"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-022",
+          "question": "My contract arrived late, when will I be paid for the first time?",
+          "relevant": [
+            "pay-027"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-023",
+          "question": "What is included in my last paycheck when I resign?",
+          "relevant": [
+            "pay-028",
+            "pay-032"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-024",
+          "question": "How many days of annual leave do I get?",
+          "relevant": [
+            "pay-030"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-025",
+          "question": "Can I roll unused vacation days over to next year?",
+          "relevant": [
+            "pay-031"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-026",
+          "question": "How long will I get full pay if I am off ill?",
+          "relevant": [
+            "pay-033"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-027",
+          "question": "Do I need a doctor's note for a week off sick?",
+          "relevant": [
+            "pay-034"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-028",
+          "question": "How much maternity pay will I receive?",
+          "relevant": [
+            "pay-035"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-029",
+          "question": "Is time off after my grandmother passed away paid?",
+          "relevant": [
+            "pay-038"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-030",
+          "question": "Will I lose salary if I am called for jury duty?",
+          "relevant": [
+            "pay-039"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-031",
+          "question": "How is my salary worked out if I only work three days a week?",
+          "relevant": [
+            "pay-041"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-032",
+          "question": "How much does the company put into my pension?",
+          "relevant": [
+            "pay-043"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-033",
+          "question": "Can I leave the pension scheme and get my money back?",
+          "relevant": [
+            "pay-044"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-034",
+          "question": "I think I am paying the wrong amount of tax, can payroll fix my tax code?",
+          "relevant": [
+            "pay-047",
+            "pay-048"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-035",
+          "question": "Where do I find my end of year tax summary?",
+          "relevant": [
+            "pay-049"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-036",
+          "question": "Why is money being taken from my pay for a court order?",
+          "relevant": [
+            "pay-051"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-037",
+          "question": "Why does my payslip show a value for my company car?",
+          "relevant": [
+            "pay-054"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-038",
+          "question": "Do I get money towards my internet bill when working from home?",
+          "relevant": [
+            "pay-056"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-039",
+          "question": "I need proof of income for my mortgage application",
+          "relevant": [
+            "pay-059"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        },
+        {
+          "id": "q-040",
+          "question": "How quickly will payroll answer my question?",
+          "relevant": [
+            "pay-060"
+          ],
+          "retrieved": [],
+          "first_relevant_rank": null
+        }
+      ]
+    }
+  }
+}
